@@ -85,6 +85,7 @@ job options:
   cpus-per-task: 1
   modulepath: /work2/noaa/da/cmartin/GDASApp/work/GDASApp/modulefiles
 ```
+The exact list of options may depend on the `mode` and use case, the example shown here is for 3D H(x).
 Now let's break down each of these lines individually:
 
 * `working directory:` - this is the path to where all files will be staged, and output will reside, this *must* be writable to you, the user
@@ -95,7 +96,58 @@ Now let's break down each of these lines individually:
   * `yaml_template:` - this is the path to the high level YAML template to use for your standalone run (it should be consistent with `GDASApp mode` and `executable` options)
   * `executable:` - this is the path to which JEDI executable you wish to run (currently supported are `fv3jedi_hofx_nomodel.x`, `fv3jedi_hofx.x` and `fv3jedi_var.x`)
   * `obs_list:` - the path to a YAML file containing a list of templated paths to the observation YAML templates (that contain forward operator, QC, etc. information)
+  * `gdas_fix_root:` - the path to staged fix files, this should not be changed except by advanced users and should always be pointing to one location on each supported platform
+  * `atm:` - `true` or `false`, currently only `true` is supported, but this is for future support for `soca` and `aero`
+  * `layout_x` and `layout_y` - FV3 specific variables that define how many subdomains in each direction each model tile is split into. These two numbers multiplied together and then multiplied by 6 must equal the `ntasks` option below.
+  * `atm_window_length:` - length of the assimilation window (e.g. `PT6H` for six hours)
+  * `valid_time:` - ISO 8601 string of the analysis/valid time
+  * `dump:` - which dump/type of cycle to run (`gdas` or `gfs`)
+  * `case:` - resolution of model backgrounds (`C768` for example)
+  * `levs:` - number of model vertical levels (`128` normally)
+  * `interp_method:` - select the horizontal interpolation method for the forward operators
+* `job options:` - configuration for the batch job submission
+  * `machine:` - name of machine, only `orion` and `hera` are supported currently
+  * `account:` - name of CPU account to charge job to (e.g. `da-cpu`)
+  * `queue:` - queue to submit to
+  * `partition:` - partition to submit to
+  * `walltime:` - amount of wall clock time to request for the job
+  * `ntasks:` - number of CPUs for job, must be consistent with `layout_x` and `layout_y` for FV3-based jobs
+  * `cpus-per-task:` - number of CPUs per task
+  * `modulepath:` - path to modulefiles, should normally be `/path/to/clone/GDASApp/modulefiles`
 
-## Runtime Directory Details
+## Working Directory Details
+A `ls -l` on your working directory would result in something like this:
+```
+lrwxrwxrwx 1 cmartin stmp      44 Jul  7 12:29 berror -> /work2/noaa/da/cmartin/GDASApp/fix/bump/C768
+drwxr-s--- 2 cmartin stmp    4096 Jul  7 10:50 bkg
+lrwxrwxrwx 1 cmartin stmp      45 Jul  7 12:29 crtm -> /work2/noaa/da/cmartin/GDASApp/fix/crtm/2.3.0
+drwxr-s--- 4 cmartin stmp    4096 Jul  7 10:50 Data
+drwxr-s--- 2 cmartin stmp    4096 Jul  7 12:31 diags
+lrwxrwxrwx 1 cmartin stmp      76 Jul  7 12:29 fv3jedi_hofx_nomodel.x -> /work2/noaa/da/cmartin/GDASApp/work/GDASApp/build/bin/fv3jedi_hofx_nomodel.x
+-rw-r----- 1 cmartin stmp 1024050 Jul  7 12:31 GDASApp.o6130151
+-rw-r----- 1 cmartin stmp   16879 Jul  7 12:35 gdas_hofx.yaml
+-rw-r----- 1 cmartin stmp   24252 Jul  7 12:41 logfile.000000.out
+drwxr-s--- 2 cmartin stmp    4096 Jul  7 10:50 obs
+-rw-r----- 1 cmartin stmp     508 Jul  7 12:39 submit_job.sh
+```
+
+* `berror` is a symbolic link to the staged background error files needed for variational DA
+* `bkg` contains model backgrounds copied from R2D2
+* `crtm` is a symbolic link to the staged CRTM coefficient files needed by CRTM
+* `Data` contains FV3-JEDI miscellaneous input fix files
+* `diags` will be where the output in observation space (e.g. H(x), OmF) netCDF IODA files are written to
+* `anl` (not shown) will be the output from variational DA (increments or analysis)
+* `bc` (not shown) will be the output VarBC files (if applicable)
+* `fv3jedi_hofx_nomodel.x` is a symbolic link to the executable specified in your YAML file
+* `GDASApp.oNNNNNNN` is the logfile of the output from the JEDI executable
+* `gdas_hofx.yaml` (or `gdas_variational.yaml`) is the YAML file that is provided as input to the JEDI executable
+* `logfile.000000.out` is a logfile from FMS produced by FV3
+* `obs` contains observation input files (IODA format) and bias correction input files copied from R2D2
+* `submit_job.sh` is the batch job submission script produced by `run_jedi_exe.py`
+
 
 ## Staged Input Datasets
+As of July 8, 2022, the following are available for testing:
+
+* C768 model backgrounds, bias correction and obs for H(x) evaluation for August 1 00z through August 7 18z
+* C96 model backgrounds, bias correction and obs for prototype variational analyses for December 21 (00-18z)
