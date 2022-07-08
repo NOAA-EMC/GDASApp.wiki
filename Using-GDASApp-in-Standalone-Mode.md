@@ -48,10 +48,47 @@ module load GDAS/$platform
 ```
 
 Once your environment is setup, just run the script with an argument pointing towards the input YAML file for your case (more information on that YAML file below)
+
 `./run_jedi_exe.py --config /path/to/my/gdasapp_yamlfile.yaml`
 
 This should produce lots of output to the screen, and if all goes well, it should submit a job to the batch scheduler.
 ## YAML File Examples
+There are several example YAML files in the GDASApp repository: [ush/examples/run_jedi_exe](https://github.com/NOAA-EMC/GDASApp/tree/develop/ush/examples/run_jedi_exe)
+
+Let us take a look at one with details on each entry below:
+```
+working directory: /work2/noaa/stmp/cmartin/gdas_single_test_hofx3d
+GDASApp home: /work2/noaa/da/cmartin/GDASApp/work/GDASApp
+GDASApp mode: hofx
+executable options:
+  obs_yaml_dir: /work2/noaa/da/cmartin/GDASApp/work/GDASApp/parm/atm/obs/config
+  yaml_template: /work2/noaa/da/cmartin/GDASApp/work/GDASApp/parm/atm/hofx/hofx_nomodel.yaml
+  executable: /work2/noaa/da/cmartin/GDASApp/work/GDASApp/build/bin/fv3jedi_hofx_nomodel.x
+  obs_list: /work2/noaa/da/cmartin/GDASApp/work/GDASApp/parm/atm/obs/lists/gdas_prototype.yaml
+  gdas_fix_root: /work2/noaa/da/cmartin/GDASApp/fix
+  atm: true
+  layout_x: 4
+  layout_y: 4
+  atm_window_length: PT6H
+  valid_time: 2021-08-01T00:00:00Z
+  dump: gdas
+  case: C768
+  levs: 128
+  interp_method: barycentric
+job options:
+  machine: orion
+  account: da-cpu
+  queue: debug
+  partition: debug
+  walltime: '30:00'
+  ntasks: 96
+  cpus-per-task: 1
+  modulepath: /work2/noaa/da/cmartin/GDASApp/work/GDASApp/modulefiles
+```
+Now let's break down each of these lines individually:
+
+* `working directory:` - this is the path to where all files will be staged, and output will reside, this *must* be writable to you, the user
+
 
 ## Runtime Directory Details
 
