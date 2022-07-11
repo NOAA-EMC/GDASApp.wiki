@@ -113,6 +113,7 @@ Now let's break down each of these lines individually:
   * `walltime:` - amount of wall clock time to request for the job
   * `ntasks:` - number of CPUs for job, must be consistent with `layout_x` and `layout_y` for FV3-based jobs
   * `cpus-per-task:` - number of CPUs per task
+  * `tasks-per-node:` - (optional) number of tasks per node (defaults: hera=18, orion=24, other machines=12)
   * `modulepath:` - path to modulefiles, should normally be `/path/to/clone/GDASApp/modulefiles`
 
 ## Working Directory Details
