@@ -10,6 +10,8 @@
 
 [SEVIRI QC Flowchart](https://docs.google.com/presentation/d/e/2PACX-1vQsLnbux9hg3Tj9EY4ZEDzrHW7lhtbsSNAS9pAGUk8MSf9wsa_dg0C338csaWLf4_vhQfCxgBG7uugU/pub?start=false&loop=false&delayms=3000)
 
+[GPSRO QC Flowchart](https://user-images.githubusercontent.com/101414760/222213622-b6f590fa-cbba-4839-81d3-d6a6ead35089.png)
+
 [AVHRR QC Flowchart](https://docs.google.com/presentation/d/e/2PACX-1vRYgKF8BWdcwwW6BQOvCQl6W6J245C_JmUupypiKv2idGFq5xcoq451f3d4JC4euBsZWgDUl1oyr0bB/pub?start=false&loop=false&delayms=3000)
 
 [SSMIS QC Flowchart](https://docs.google.com/presentation/d/e/2PACX-1vSfuZt0DdQD28kGs193dQvamei7bC_A58Grzn5PnlPqscBISDkHB2Xbf1GX1R_gEt6Jjqa0APP9V7QJ/pub?start=false&loop=false&delayms=3000)
