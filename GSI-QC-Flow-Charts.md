@@ -18,6 +18,8 @@
 
 [Ozone QC Flowchart](https://docs.google.com/presentation/d/e/2PACX-1vTmR_R4hRsT3oD6PL7n9iFqXSTwI0sLJgX-tPzac-XuBvlpcDwYit9HG0KoMJcwkYiDj0xv9AzDKfMv/pub?start=false&loop=false&delayms=3000)
 
+[Scatwind QC Flowchart](https://docs.google.com/presentation/d/e/2PACX-1vSJAWpMDiVWmEpwXDOSJOdFe_l0xCT78FfF5fRCEb1YXxNyy2RKePKZCO719slkzTPx7mvXxxBaytSG/pub?start=false&loop=false&delayms=3000)
+
 [Radiosonde Temperature QC Flowchart](https://docs.google.com/presentation/d/e/2PACX-1vRFwPUZTH-45gC4a77fIPQOGLWkFuCsH-sbC58EnIwiKvuTmEplyKVXMwfY4FExIFuwZn5Dxyv1MKts/pub?start=false&loop=false&delayms=3000)
 
 
