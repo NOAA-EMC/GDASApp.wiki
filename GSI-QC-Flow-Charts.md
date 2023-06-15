@@ -9,7 +9,6 @@
 [IASI QC Flowchart](https://docs.google.com/presentation/d/e/2PACX-1vTCstZv0qYo5QBLBkp8UiS3imz-zvFXED_VBpLIjRkSPMrhVp-kOOGblGreikWABXm76d1b3jPLz6MJ/pub?start=false&loop=false&delayms=3000)
 
 [SEVIRI QC Flowchart](https://docs.google.com/presentation/d/e/2PACX-1vQsLnbux9hg3Tj9EY4ZEDzrHW7lhtbsSNAS9pAGUk8MSf9wsa_dg0C338csaWLf4_vhQfCxgBG7uugU/pub?start=false&loop=false&delayms=3000)
-![MHS QC FlowC](https://github.com/NOAA-EMC/GDASApp/assets/51101867/6970bc7f-2eb3-4f99-ac03-d3b2816017f0)
 
 [GPSRO QC Flowchart](https://user-images.githubusercontent.com/101414760/222213622-b6f590fa-cbba-4839-81d3-d6a6ead35089.png)
 
