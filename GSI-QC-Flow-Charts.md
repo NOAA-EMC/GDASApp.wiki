@@ -20,6 +20,8 @@
 
 [Scatwind QC Flowchart](https://docs.google.com/presentation/d/e/2PACX-1vSJAWpMDiVWmEpwXDOSJOdFe_l0xCT78FfF5fRCEb1YXxNyy2RKePKZCO719slkzTPx7mvXxxBaytSG/pub?start=false&loop=false&delayms=3000)
 
+[Satwind QC Flowchart](https://docs.google.com/presentation/d/e/2PACX-1vSe1gIZ8lAjWf0vvv_HjM9a3ZACzQ1aa6pxeiXNTJHnSKXIt5F1W1ldRGXemVRxt7hk7iDq2IWOekBz/pub?start=true&loop=false&delayms=3000)
+
 [Radiosonde Temperature QC Flowchart](https://docs.google.com/presentation/d/e/2PACX-1vRFwPUZTH-45gC4a77fIPQOGLWkFuCsH-sbC58EnIwiKvuTmEplyKVXMwfY4FExIFuwZn5Dxyv1MKts/pub?start=false&loop=false&delayms=3000)
 
 
