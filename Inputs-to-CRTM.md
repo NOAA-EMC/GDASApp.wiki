@@ -25,7 +25,8 @@ by passing the variables through the crtm_surface routine:
    `src/fv3jedi/VariableChange/Utils/surface_variables_mod.f90` 
 
     > *for soil moisture, volume_fraction_of_condensed_water_in_soil (passed to UFO) 
-       is set to soilm over land, and 1.0 elsewhere (or, if no soilm, it will take volumetricSoilMoisture in layer 1)* 
+       is set to soilm over land, and 1.0 elsewhere. 
+       If no soilm, it will take volumetricSoilMoisture in layer 1)* 
 
 2. If the above variable name are not in your input file, the input name is set in your yaml. 
 
