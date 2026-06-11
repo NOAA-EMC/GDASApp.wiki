@@ -22,9 +22,10 @@ Below, we map the variables needed by the CRTM by tracing through their ingest i
 
 by passing the variables through the crtm_surface routine in 
 
-    `src/fv3jedi/VariableChange/Utils/surface_variables_mod.f90` 
+   `src/fv3jedi/VariableChange/Utils/surface_variables_mod.f90` 
 
-     > *For soil moisture, volume_fraction_of_condensed_water_in_soil (passed to UFO)  is set to soilm (or, if you don't have that, it will take volumetricSoilMoisture in layer 1) over land, and 1.0 elsewhere. * 
+    > *for soil moisture, volume_fraction_of_condensed_water_in_soil (passed to UFO) 
+       is set to soilm over land, and 1.0 elsewhere (or, if no soilm, it will take volumetricSoilMoisture in layer 1) * 
 
 2. If the above variable name are not in your input file, the input name is set in your yaml. 
 
