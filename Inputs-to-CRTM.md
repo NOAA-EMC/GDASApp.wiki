@@ -28,7 +28,7 @@ by passing the variables through the crtm_surface routine in
 
 2. If the above variable name are not in your input file, the input name is set in your yaml. 
 
-      > * For soil moisture from GFS history files this will be:
+      > *For soil moisture from GFS history files this will be:
        soilm: soilw1 
        So, in the input file it will be reading in a variable called soilw1. * 
 
