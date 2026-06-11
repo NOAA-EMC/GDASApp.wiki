@@ -20,18 +20,18 @@ Below, we map the variables needed by the CRTM by tracing through their ingest i
 
     `src/fv3jedi/VariableChange/Model2GeoVaLs/fv3jedi_vc_model2geovals_mod.f90`
 
-by passing the variables through the crtm_surface routine in 
+by passing the variables through the crtm_surface routine:  
 
    `src/fv3jedi/VariableChange/Utils/surface_variables_mod.f90` 
 
     > *for soil moisture, volume_fraction_of_condensed_water_in_soil (passed to UFO) 
-       is set to soilm over land, and 1.0 elsewhere (or, if no soilm, it will take volumetricSoilMoisture in layer 1) * 
+       is set to soilm over land, and 1.0 elsewhere (or, if no soilm, it will take volumetricSoilMoisture in layer 1)* 
 
 2. If the above variable name are not in your input file, the input name is set in your yaml. 
 
       > *For soil moisture from GFS history files this will be:
        soilm: soilw1 
-       So, in the input file it will be reading in a variable called soilw1. * 
+       So, in the input file it will be reading in a variable called soilw1.* 
 
 3. Most of the variables are in the sfc file, but are few are in the atm file. This is controlled in this file: 
 
